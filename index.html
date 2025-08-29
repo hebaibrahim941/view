@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokédex</title>
+</head>
+<body>
+  <h1>Pokédex</h1>
+  <div class="pokedex" id="pokedex"></div>
+  <script>
+    const pokedex = document.getElementById("pokedex");
+    async function fetchPokemon() {
+      for (let i = 1; i <= 12; i++) { 
+        const url = `https://pokeapi.co/api/v2/pokemon/${i}`;
+        const res = await fetch(url);
+        const pokemon = await res.json();
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.innerHTML = `
+          <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}">
+          <h3>${pokemon.name.toUpperCase()}</h3>
+        `;
+        pokedex.appendChild(card);
+      }
+    }
+    fetchPokemon();
+  </script>
+</body>
+</html>
